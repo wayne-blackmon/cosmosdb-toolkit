@@ -341,6 +341,13 @@ See the project docs:
 - [ARCHITECTURE.md](./ARCHITECTURE.md)
 - [TESTING.md](./TESTING.md)
 
+### Publishing
+
+The manually triggered **Publish extension** GitHub Actions workflow verifies and publishes the
+version in `package.json` using Marketplace Trusted Publishing. Configure a Marketplace policy for
+`.github/workflows/publish.yml` with no environment, then run the workflow from the release branch.
+Each published version must be new to the Marketplace.
+
 ---
 
 ## Support Development
