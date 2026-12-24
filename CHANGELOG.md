@@ -9,6 +9,29 @@ Versions are automatically incremented via the check‑in script.
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-24
+
+### Fixed
+
+- Corrected completion replacement ranges so member completions preserve receivers and dots.
+- Added nesting-aware signature help parameter tracking for nested calls and object literals.
+- Ensured the TypeScript scratchpad is included in packaged VSIX artifacts.
+- Strengthened metadata validation by requiring the checked server-side declarations and aligned collection API signatures.
+- Removed timestamp-based VSIX reuse from the publish script so every release package is rebuilt from the current source.
+- Package-only releases no longer require Marketplace authentication.
+
+## [0.3.6] - 2026-12-24
+
+### Added
+
+- Added regression coverage for nested signature arguments and completion replacement behavior.
+- Added deterministic VSIX packaging validation that includes both scratchpad variants.
+
+### Fixed
+
+- Package-only publishing flow now avoids unnecessary Marketplace authentication.
+- Metadata, hover, completion, signature, scratchpad, and packaging behavior was verified with the extension test suite.
+
 ## [0.3.5] - 2026-04-09
 
 - Version bump via check-in script.
@@ -177,6 +200,7 @@ Versions are automatically incremented via the check‑in script.
   - Completion Provider (context, collection, request, response)
   - Signature Help Provider with overload + parameter documentation
 - Versioning pipeline using `VERSION` + automated CHANGELOG insertion
+
 
 
 

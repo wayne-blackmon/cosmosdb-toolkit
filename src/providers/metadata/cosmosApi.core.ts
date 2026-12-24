@@ -111,27 +111,28 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'queryDocuments(collectionLink: string, query: string | SqlQuerySpec, options: FeedOptions, callback: (err: IError, docs: RetrievedDocument[], info: IFeedCallbackInfo) => void): void',
+              'queryDocuments(link: string, filter: any, options: IRequestOptions, callback?: (err: IError, resources: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'collectionLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the collection to query, typically from collection.getSelfLink().',
               },
               {
-                name: 'query',
-                type: 'string | SqlQuerySpec',
+                name: 'filter',
+                type: 'any',
                 documentation: 'SQL text or SqlQuerySpec object describing the query to run.',
               },
               {
                 name: 'options',
-                type: 'FeedOptions',
+                type: 'IRequestOptions',
                 optional: true,
                 documentation: 'Optional query settings such as continuation token and page size.',
               },
               {
                 name: 'callback',
-                type: '(err: IError, docs: RetrievedDocument[], info: IFeedCallbackInfo) => void',
+                type: '((err: IError, resources: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked with an error, the result documents, and response metadata.',
               },
             ],
@@ -155,10 +156,10 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'createDocument(collectionLink: string, body: any, options: RequestOptions, callback: (err: IError, doc: RetrievedDocument) => void): void',
+              'createDocument(link: string, body: any, options?: IRequestOptions, callback?: (err: IError, resource: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'collectionLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the collection where the document will be created.',
               },
@@ -169,13 +170,14 @@ export const cosmosApiCore: CosmosApi = {
               },
               {
                 name: 'options',
-                type: 'RequestOptions',
+                type: 'IRequestOptions | undefined',
                 optional: true,
                 documentation: 'Optional write options such as indexing directives.',
               },
               {
                 name: 'callback',
-                type: '(err: IError, doc: RetrievedDocument) => void',
+                type: '((err: IError, resource: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked when the create operation completes.',
               },
             ],
@@ -197,22 +199,23 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'readDocument(documentLink: string, options: RequestOptions, callback: (err: IError, doc: RetrievedDocument) => void): void',
+              'readDocument(link: string, options?: IRequestOptions, callback?: (err: IError, resource: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'documentLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the document to read.',
               },
               {
                 name: 'options',
-                type: 'RequestOptions',
+                type: 'IRequestOptions | undefined',
                 optional: true,
                 documentation: 'Optional read options.',
               },
               {
                 name: 'callback',
-                type: '(err: IError, doc: RetrievedDocument) => void',
+                type: '((err: IError, resource: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked with the retrieved document.',
               },
             ],
@@ -231,10 +234,10 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'replaceDocument(documentLink: string, body: any, options: RequestOptions, callback: (err: IError, doc: RetrievedDocument) => void): void',
+              'replaceDocument(link: string, body: any, options?: IRequestOptions, callback?: (err: IError, resource: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'documentLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the document to replace.',
               },
@@ -245,13 +248,14 @@ export const cosmosApiCore: CosmosApi = {
               },
               {
                 name: 'options',
-                type: 'RequestOptions',
+                type: 'IRequestOptions | undefined',
                 optional: true,
                 documentation: 'Optional replace options.',
               },
               {
                 name: 'callback',
-                type: '(err: IError, doc: RetrievedDocument) => void',
+                type: '((err: IError, resource: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked with the updated document.',
               },
             ],
@@ -270,22 +274,23 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'deleteDocument(documentLink: string, options: RequestOptions, callback: (err: IError) => void): void',
+              'deleteDocument(link: string, options?: IRequestOptions, callback?: (err: IError, resource: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'documentLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the document to delete.',
               },
               {
                 name: 'options',
-                type: 'RequestOptions',
+                type: 'IRequestOptions | undefined',
                 optional: true,
                 documentation: 'Optional delete options.',
               },
               {
                 name: 'callback',
-                type: '(err: IError) => void',
+                type: '((err: IError, resource: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked when deletion completes or fails.',
               },
             ],
@@ -304,10 +309,10 @@ export const cosmosApiCore: CosmosApi = {
         signatures: [
           {
             label:
-              'upsertDocument(collectionLink: string, body: any, options: RequestOptions, callback: (err: IError, doc: RetrievedDocument) => void): void',
+              'upsertDocument(link: string, body: any, options?: IRequestOptions, callback?: (err: IError, resource: any, info: IFeedCallbackInfo) => void): boolean',
             parameters: [
               {
-                name: 'collectionLink',
+                name: 'link',
                 type: 'string',
                 documentation: 'Self-link of the target collection.',
               },
@@ -318,13 +323,14 @@ export const cosmosApiCore: CosmosApi = {
               },
               {
                 name: 'options',
-                type: 'RequestOptions',
+                type: 'IRequestOptions | undefined',
                 optional: true,
                 documentation: 'Optional upsert options.',
               },
               {
                 name: 'callback',
-                type: '(err: IError, doc: RetrievedDocument) => void',
+                type: '((err: IError, resource: any, info: IFeedCallbackInfo) => void) | undefined',
+                optional: true,
                 documentation: 'Invoked with the stored document after upsert.',
               },
             ],

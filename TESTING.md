@@ -27,6 +27,9 @@ If metadata drifts from the Cosmos SDK, you may see messages like:
 
 Follow the suggestions to update metadata.
 
+The metadata validator checks the checked declarations in `src/types/cosmos.d.ts` and fails if
+`IContext`, `ICollection`, `IRequest`, or `IResponse` is missing or if a function signature differs.
+
 ## Debugging Tests
 
 1. Open the test file.

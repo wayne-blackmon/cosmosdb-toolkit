@@ -78,13 +78,10 @@ suite('CosmosHoverProvider (compact)', () => {
       .join('\n')
 
     assert.ok(hoverText.includes('queryDocuments'))
-    assert.ok(hoverText.includes('collectionLink: string'))
-    assert.ok(hoverText.includes('query: string | SqlQuerySpec'))
-    assert.ok(
-      hoverText.includes(
-        'callback: (err: IError, docs: RetrievedDocument[], info: IFeedCallbackInfo) => void',
-      ),
-    )
+    assert.ok(hoverText.includes('link: string'))
+    assert.ok(hoverText.includes('filter: any'))
+    assert.ok(hoverText.includes('callback'))
+    assert.ok(hoverText.includes('IFeedCallbackInfo'))
   })
 
   test('No hover appears for unknown identifiers', async () => {

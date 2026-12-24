@@ -32,7 +32,12 @@ export class CosmosCompletionProvider implements vscode.CompletionItemProvider {
 
     const tokenMatch = /[A-Za-z_][A-Za-z0-9_]*$/.exec(beforeCursor)
     const tokenLength = tokenMatch?.[0]?.length ?? 0
-    const replacementLength = prefix.length > 0 ? prefix.length : tokenLength
+    const dotIndex = beforeCursor.lastIndexOf('.')
+    const replacementLength = isDotContext
+      ? Math.max(0, _position.character - (dotIndex + 1))
+      : prefix.length > 0
+        ? prefix.length
+        : tokenLength
     const replaceStartChar = Math.max(0, _position.character - replacementLength)
     const replaceStart = new vscode.Position(_position.line, replaceStartChar)
     const replaceRange = new vscode.Range(replaceStart, _position)

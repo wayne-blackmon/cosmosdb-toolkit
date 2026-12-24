@@ -180,8 +180,8 @@ suite('Completion Provider Tests', function () {
       assert.ok(range, 'Completion item should include a replacement range')
       assert.strictEqual(
         range!.start.character,
-        0,
-        'Range should start at beginning of dotted token',
+        'collection.'.length,
+        'Range should start after the receiver dot',
       )
       assert.strictEqual(
         range!.end.character,

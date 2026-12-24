@@ -23,6 +23,13 @@ You get:
 
 All IntelliSense surfaces are powered by a typed, validated metadata file aligned with the official Cosmos DB SDK.
 
+### Release reliability
+
+- Completion items replace only the text being completed, preserving expressions such as `collection.` and `getContext().`.
+- Signature help tracks top-level parameters even when arguments contain nested calls, arrays, object literals, or callbacks.
+- JavaScript and TypeScript scratchpads are both included in the VSIX.
+- Metadata validation verifies every supported server-side declaration group and fails when declarations or metadata drift.
+
 ---
 
 ## Quickstart

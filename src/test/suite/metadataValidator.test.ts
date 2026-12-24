@@ -4,12 +4,11 @@ import path from 'path'
 import { cosmosApi } from '../../providers/metadata/cosmosApi'
 
 suite('Cosmos Metadata Validation', () => {
-  test('Metadata matches Cosmos SDK server-side interfaces', () => {
-    const sdkFiles = ['Context.d.ts', 'Collection.d.ts', 'Request.d.ts', 'Response.d.ts'].map((f) =>
-      path.resolve('node_modules/@azure/cosmos/dist-esm/src/client', f),
-    )
+  test('Metadata matches checked Cosmos server-side declarations', () => {
+    const declarationFile = path.resolve(__dirname, '../../../src/types/cosmos.d.ts')
+    assert.ok(ts.sys.fileExists(declarationFile), `Missing server-side declarations: ${declarationFile}`)
 
-    const program = ts.createProgram(sdkFiles, {
+    const program = ts.createProgram([declarationFile], {
       strict: true,
       target: ts.ScriptTarget.ES2020,
       moduleResolution: ts.ModuleResolutionKind.NodeJs,
@@ -17,6 +16,7 @@ suite('Cosmos Metadata Validation', () => {
 
     const checker = program.getTypeChecker()
     const TARGETS = ['IContext', 'ICollection', 'IRequest', 'IResponse']
+    const found = new Set<string>()
 
     let failures: string[] = []
     let suggestions: string[] = []
@@ -29,6 +29,7 @@ suite('Cosmos Metadata Validation', () => {
         if (!TARGETS.includes(node.name.text)) return
 
         const ifaceName = node.name.text
+        found.add(ifaceName)
         const groupName = ifaceName.replace('I', '').toLowerCase() as keyof typeof cosmosApi
         const group = cosmosApi[groupName]
 
@@ -68,6 +69,11 @@ suite('Cosmos Metadata Validation', () => {
           }
         }
       })
+    }
+
+    const missingInterfaces = TARGETS.filter((target) => !found.has(target))
+    if (missingInterfaces.length > 0) {
+      failures.push(`Missing server-side declarations: ${missingInterfaces.join(', ')}`)
     }
 
     if (failures.length > 0) {

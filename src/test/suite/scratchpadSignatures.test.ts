@@ -86,4 +86,14 @@ suite('Scratchpad Signature Tests', () => {
       'Expected options parameter in queryDocuments signature',
     )
   })
+
+  test('ignores commas inside nested objects and calls', async () => {
+    const sig = await getSignatureAtCursor(
+      'const collection = getContext().getCollection();\ncollection.queryDocuments(collection.getSelfLink(), { query: "SELECT * FROM c", parameters: [{ name: "@id", value: 1 }] }, |)',
+      'typescript',
+    )
+
+    assert.ok(sig, 'Expected signature help for queryDocuments(')
+    assert.strictEqual(sig!.activeParameter, 2)
+  })
 })

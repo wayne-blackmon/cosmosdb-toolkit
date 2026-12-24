@@ -34,7 +34,7 @@ export class CosmosSignatureProvider implements vscode.SignatureHelpProvider {
     signatureHelp.signatures = fn.signatures.map((sig) => this.buildSignatureInformation(fn, sig))
 
     signatureHelp.activeSignature = 0
-    signatureHelp.activeParameter = this.getActiveParameter(prefix)
+    signatureHelp.activeParameter = this.getActiveParameter(prefix, fn.label)
 
     return signatureHelp
   }
@@ -94,13 +94,67 @@ export class CosmosSignatureProvider implements vscode.SignatureHelpProvider {
     return signatureInfo
   }
 
-  private getActiveParameter(prefix: string): number {
-    const openParenIndex = prefix.lastIndexOf('(')
+  private getActiveParameter(prefix: string, functionName: string): number {
+    const escapedName = functionName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const invocationPattern = new RegExp(`(?:^|[^A-Za-z0-9_$])${escapedName}\\s*\\(`, 'g')
+    let openParenIndex = -1
+
+    while (invocationPattern.exec(prefix) !== null) {
+      openParenIndex = prefix.indexOf('(', invocationPattern.lastIndex - 1)
+    }
+
     if (openParenIndex === -1) {
       return 0
     }
 
-    const args = prefix.substring(openParenIndex + 1)
-    return args.split(',').length - 1
+    let parenDepth = 0
+    let bracketDepth = 0
+    let braceDepth = 0
+    let commaCount = 0
+    let quote: string | null = null
+    let escaped = false
+
+    for (let index = openParenIndex; index < prefix.length; index++) {
+      const char = prefix[index]
+
+      if (quote) {
+        if (escaped) {
+          escaped = false
+        } else if (char === '\\') {
+          escaped = true
+        } else if (char === quote) {
+          quote = null
+        }
+        continue
+      }
+
+      if (char.charCodeAt(0) === 34 || char === '\'' || char === '`') {
+        quote = char
+        continue
+      }
+
+      if (char === '(') {
+        parenDepth++
+      } else if (char === ')') {
+        parenDepth = Math.max(0, parenDepth - 1)
+      } else if (char === '[') {
+        bracketDepth++
+      } else if (char === ']') {
+        bracketDepth = Math.max(0, bracketDepth - 1)
+      } else if (char === '{') {
+        braceDepth++
+      } else if (char === '}') {
+        braceDepth = Math.max(0, braceDepth - 1)
+      } else if (
+        char === ',' &&
+        parenDepth === 1 &&
+        bracketDepth === 0 &&
+        braceDepth === 0
+      ) {
+        commaCount++
+      }
+    }
+
+    return commaCount
   }
 }
